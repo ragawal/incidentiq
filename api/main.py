@@ -1,13 +1,76 @@
 import os
 import time
+import logging
 from decimal import Decimal
 
-from fastapi import FastAPI,HTTPException, Query
+from fastapi import FastAPI,HTTPException, Query, Request
+from fastapi.responses import Response
 from pydantic import BaseModel, Field
 from psycopg.rows import dict_row
 from psycopg_pool import PoolTimeout
 
 from api.database import pool, database_lifespan
+
+from prometheus_client import (
+    Counter, Gauge, Histogram,
+    CONTENT_TYPE_LATEST,
+    generate_latest
+)
+
+# --------------------------------------------------
+# Logging
+# --------------------------------------------------
+
+logging.basicConfig(
+    level=os.getenv("LOG_LEVEL", "INFO"),
+    format="%(asctime)s %(levelname)s %(name)s %(message)s",
+)
+logger = logging.getLogger("incidentiq.api")
+
+
+# --------------------------------------------------
+# Prometheus metrics
+# --------------------------------------------------
+
+HTTP_REQUESTS_TOTAL = Counter(
+    "http_requests_total",
+    "Total HTTP requests",
+    ["method", "endpoint", "status"],
+)
+
+HTTP_REQUEST_DURATION = Histogram(
+    "http_request_duration_seconds",
+    "HTTP request duration in seconds",
+    ["method", "endpoint"],
+    buckets=(0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1, 2.5, 5, 10),
+)
+
+HTTP_REQUESTS_IN_PROGRESS = Gauge(
+    "http_requests_in_progress",
+    "Number of HTTP requests currently being processed",
+    ["method", "endpoint"],
+)
+
+DB_POOL_SIZE = Gauge(
+    "db_pool_size",
+    "Current number of database connections in the pool",
+)
+
+DB_POOL_AVAILABLE = Gauge(
+    "db_pool_available",
+    "Number of available database connections",
+)
+
+DB_POOL_WAITING = Gauge(
+    "db_pool_waiting",
+    "Number of requests waiting for a database connection",
+)
+
+DB_POOL_TIMEOUTS_TOTAL = Counter(
+    "db_pool_timeouts_total",
+    "Total number of database connection pool timeouts",
+)
+
 
 app = FastAPI(
     title="IncidentIQ API",
@@ -21,10 +84,115 @@ class CheckoutRequest(BaseModel):
     customer_id: str = Field(min_length=1, max_length=100)
     amount: Decimal = Field(gt=0, max_digits=10, decimal_places=2)
 
+# --------------------------------------------------
+# HTTP metrics middleware
+# --------------------------------------------------
+
+@app.middleware("http")
+async def prometheus_middleware(request: Request, call_next):
+
+    # Do not count Prometheus scraping requests.
+    if request.url.path == "/metrics":
+        return await call_next(request)
+
+    method = request.method
+
+    start_time = time.perf_counter()
+
+    HTTP_REQUESTS_IN_PROGRESS.labels(
+        method=method,
+        endpoint=request.url.path,
+    ).inc()
+
+    status_code = 500
+
+    try:
+        response = await call_next(request)
+        status_code = response.status_code
+        return response
+
+    finally:
+        duration = time.perf_counter() - start_time
+
+        route = request.scope.get("route")
+        endpoint = getattr(route, "path", request.url.path)
+
+        HTTP_REQUESTS_TOTAL.labels(
+            method=method,
+            endpoint=endpoint,
+            status=str(status_code),
+        ).inc()
+
+        HTTP_REQUEST_DURATION.labels(
+            method=method,
+            endpoint=endpoint,
+        ).observe(duration)
+
+        HTTP_REQUESTS_IN_PROGRESS.labels(
+            method=method,
+            endpoint=request.url.path,
+        ).dec()
+
+
+# --------------------------------------------------
+# Database pool metrics
+# --------------------------------------------------
+
+def update_database_pool_metrics():
+
+    stats = pool.get_stats()
+
+    DB_POOL_SIZE.set(stats.get("pool_size", 0))
+    DB_POOL_AVAILABLE.set(stats.get("pool_available", 0))
+    DB_POOL_WAITING.set(stats.get("requests_waiting", 0))
+
+# --------------------------------------------------
+# Health endpoint
+# --------------------------------------------------
 @app.get("/health", tags=["health"])
 async def health() -> dict[str, str]:
     """Basic process health check. Dependency checks will be added later."""
     return {"status": "ok", "service": "incidentiq-api", "milestone": "M1"}
+
+# --------------------------------------------------
+# Prometheus metrics endpoint
+# --------------------------------------------------
+
+@app.get("/metrics", include_in_schema=False)
+async def metrics():
+
+    update_database_pool_metrics()
+
+    return Response(
+        content=generate_latest(),
+        media_type=CONTENT_TYPE_LATEST,
+    )
+
+# --------------------------------------------------
+# Database pool timeout handler
+# --------------------------------------------------
+
+@app.exception_handler(PoolTimeout)
+async def database_pool_timeout_handler(
+    request: Request,
+    exc: PoolTimeout,
+):
+    DB_POOL_TIMEOUTS_TOTAL.inc()
+
+    logger.error(
+        "Database connection pool exhausted: %s",
+        str(exc),
+    )
+
+    return Response(
+        content='{"detail":"Database connection pool exhausted"}',
+        status_code=503,
+        media_type="application/json",
+    )
+
+# --------------------------------------------------
+# Checkout endpoint
+# --------------------------------------------------
 
 @app.post("/checkout")
 def checkout(
@@ -67,6 +235,9 @@ def checkout(
             detail="Database connection pool exhausted",
         )
 
+# --------------------------------------------------
+# Orders endpoint
+# --------------------------------------------------
 
 @app.get("/orders")
 def get_orders():
