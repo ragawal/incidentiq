@@ -8,8 +8,8 @@ scrape_configs:
     static_configs:
       - targets: ["localhost:9090"]
 
-  # The IncidentIQ API will expose /metrics in a later milestone.
-  # - job_name: incidentiq-api
-  #   metrics_path: /metrics
-  #   static_configs:
-  #     - targets: ["host.docker.internal:8000"]
+   #The IncidentIQ API will expose /metrics in a later milestone.
+  - job_name: incidentiq-api
+    metrics_path: /metrics
+    static_configs:
+       - targets: ["host.docker.internal:8000"]
