@@ -13,6 +13,7 @@ app = FastAPI(
     title="IncidentIQ API",
     description="API foundation for the Multi-Agent Production RCA Platform.",
     version="0.1.0",
+    lifespan=database_lifespan
 )
 
 
