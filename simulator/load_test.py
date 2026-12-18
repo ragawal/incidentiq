@@ -1,12 +1,20 @@
 
+import os
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 import httpx
+from dotenv import load_dotenv
+
+# Load configuration from the project root .env file.
+load_dotenv()
 
 API_URL = "http://localhost:8000/checkout"
-TOTAL_REQUESTS = 12
-CONNECTION_HOLD_SECONDS = 3
 
+# Default values if configuration is missing.
+TOTAL_REQUESTS = int(os.getenv("TOTAL_REQUESTS", "12"))
+CONNECTION_HOLD_SECONDS = float(
+    os.getenv("CONNECTION_HOLD_SECONDS", "3")
+)
 
 def send_checkout(request_id):
     payload = {
