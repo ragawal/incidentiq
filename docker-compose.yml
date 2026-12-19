@@ -63,9 +63,29 @@ services:
     depends_on:
       - prometheus
       - loki
+  
+  alloy:
+    image: grafana/alloy:latest
+    container_name: incidentiq-alloy
+    restart: unless-stopped
+    command:
+      - run
+      - --server.http.listen-addr=0.0.0.0:12345
+      - --storage.path=/var/lib/alloy/data
+      - /etc/alloy/config.alloy
+    ports:
+      - "127.0.0.1:12345:12345"
+    volumes:
+      - ./observability/alloy/config.alloy:/etc/alloy/config.alloy:ro
+      - ./logs:/var/log/incidentiq:ro
+      - alloy_data:/var/lib/alloy/data
+    depends_on:
+      - loki
 
 volumes:
   postgres_data:
   prometheus_data:
   loki_data:
   grafana_data:
+  alloy_data:
+

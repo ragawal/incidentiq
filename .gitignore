@@ -25,4 +25,5 @@ Thumbs.db
 # Runtime data and generated reports
 data/
 *.log
+*.jsonl
 reports/generated/
