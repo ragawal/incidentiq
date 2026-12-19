@@ -1,0 +1,25 @@
+
+local.file_match "incidentiq_logs" {
+  path_targets = [
+    {
+      "__path__" = "/var/log/incidentiq/*.jsonl",
+      "job"      = "incidentiq-api",
+      "service"  = "incidentiq",
+      "environment" = "local",
+    },
+  ]
+
+  sync_period = "5s"
+}
+
+loki.source.file "incidentiq_logs" {
+  targets    = local.file_match.incidentiq_logs.targets
+  forward_to = [loki.write.local.receiver]
+}
+
+loki.write "local" {
+  endpoint {
+    url = "http://loki:3100/loki/api/v1/push"
+  }
+}
+

@@ -1,15 +1,18 @@
 import os
 import time
 import logging
-from decimal import Decimal
+import uuid
 
+from decimal import Decimal
 from fastapi import FastAPI,HTTPException, Query, Request
 from fastapi.responses import Response
 from pydantic import BaseModel, Field
 from psycopg.rows import dict_row
 from psycopg_pool import PoolTimeout
+from contextvars import ContextVar
 
 from api.database import pool, database_lifespan
+from api.api_logging import configure_logging
 
 from prometheus_client import (
     Counter, Gauge, Histogram,
@@ -17,16 +20,21 @@ from prometheus_client import (
     generate_latest
 )
 
+request_id_context = ContextVar("request_id", default="unknown")
+
 # --------------------------------------------------
 # Logging
 # --------------------------------------------------
 
-logging.basicConfig(
-    level=os.getenv("LOG_LEVEL", "INFO"),
-    format="%(asctime)s %(levelname)s %(name)s %(message)s",
-)
-logger = logging.getLogger("incidentiq.api")
+logger = configure_logging()
 
+class RequestContextFilter(logging.Filter):
+    def filter(self, record):
+        record.request_id = request_id_context.get()
+        return True
+
+
+logging.getLogger().addFilter(RequestContextFilter())
 
 # --------------------------------------------------
 # Prometheus metrics
@@ -96,8 +104,9 @@ async def prometheus_middleware(request: Request, call_next):
         return await call_next(request)
 
     method = request.method
-
     start_time = time.perf_counter()
+    request_id = request.headers.get("X-Request-ID") or str(uuid.uuid4())
+    context_token = request_id_context.set(request_id)
 
     HTTP_REQUESTS_IN_PROGRESS.labels(
         method=method,
@@ -109,7 +118,18 @@ async def prometheus_middleware(request: Request, call_next):
     try:
         response = await call_next(request)
         status_code = response.status_code
+        response.headers["X-Request-ID"] = request_id
         return response
+
+    except Exception:
+        logger.exception(
+            "HTTP request failed",
+            extra={
+                "method": method,
+                "path": request.url.path,
+            },
+        )
+        raise
 
     finally:
         duration = time.perf_counter() - start_time
@@ -132,6 +152,18 @@ async def prometheus_middleware(request: Request, call_next):
             method=method,
             endpoint=request.url.path,
         ).dec()
+
+        logger.info(
+            "HTTP request completed",
+            extra={
+                "method": method,
+                "path": request.url.path,
+                "status_code": status_code,
+                "duration_seconds": round(duration, 4),
+            },
+        )
+        request_id_context.reset(context_token)
+
 
 
 # --------------------------------------------------
@@ -224,12 +256,30 @@ def checkout(
 
             conn.commit()
 
+            logger.info(
+                "Checkout completed",
+                extra={
+                "customer_id": order.customer_id,
+                "order_id": result["id"],
+                "amount": str(result["amount"]),
+                },
+            )
+
             return {
                 "message": "Checkout completed",
                 "order": result,
             }
 
     except PoolTimeout:
+        DB_POOL_TIMEOUTS_TOTAL.inc()
+
+        logger.error(
+            "Database connection pool exhausted",
+            extra={
+            "customer_id": order.customer_id,
+                },
+        )
+        
         raise HTTPException(
             status_code=503,
             detail="Database connection pool exhausted",
