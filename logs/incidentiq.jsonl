@@ -1,0 +1,68 @@
+{"timestamp": "2026-12-19T14:31:18.877105+00:00", "level": "INFO", "logger": "incidentiq", "message": "HTTP request completed", "method": "GET", "path": "/health", "status_code": 200, "duration_seconds": 0.0202}
+{"timestamp": "2026-12-19T14:31:18.910412+00:00", "level": "INFO", "logger": "incidentiq", "message": "HTTP request completed", "method": "GET", "path": "/favicon.ico", "status_code": 404, "duration_seconds": 0.0004}
+{"timestamp": "2026-12-19T14:31:43.284096+00:00", "level": "INFO", "logger": "incidentiq", "message": "Checkout completed", "customer_id": "customer-101", "order_id": 61, "amount": "99.99"}
+{"timestamp": "2026-12-19T14:31:43.285895+00:00", "level": "INFO", "logger": "incidentiq", "message": "HTTP request completed", "method": "POST", "path": "/checkout", "status_code": 200, "duration_seconds": 0.0486}
+{"timestamp": "2026-12-19T22:48:55.489201+00:00", "level": "ERROR", "logger": "incidentiq", "message": "Database connection pool exhausted", "customer_id": "customer-11"}
+{"timestamp": "2026-12-19T22:48:55.489759+00:00", "level": "ERROR", "logger": "incidentiq", "message": "Database connection pool exhausted", "customer_id": "customer-16"}
+{"timestamp": "2026-12-19T22:48:55.491081+00:00", "level": "ERROR", "logger": "incidentiq", "message": "Database connection pool exhausted", "customer_id": "customer-6"}
+{"timestamp": "2026-12-19T22:48:55.491215+00:00", "level": "ERROR", "logger": "incidentiq", "message": "Database connection pool exhausted", "customer_id": "customer-13"}
+{"timestamp": "2026-12-19T22:48:55.491836+00:00", "level": "INFO", "logger": "incidentiq", "message": "HTTP request completed", "method": "POST", "path": "/checkout", "status_code": 503, "duration_seconds": 1.0113}
+{"timestamp": "2026-12-19T22:48:55.493461+00:00", "level": "ERROR", "logger": "incidentiq", "message": "Database connection pool exhausted", "customer_id": "customer-14"}
+{"timestamp": "2026-12-19T22:48:55.494687+00:00", "level": "INFO", "logger": "incidentiq", "message": "HTTP request completed", "method": "POST", "path": "/checkout", "status_code": 503, "duration_seconds": 1.0114}
+{"timestamp": "2026-12-19T22:48:55.494844+00:00", "level": "ERROR", "logger": "incidentiq", "message": "Database connection pool exhausted", "customer_id": "customer-9"}
+{"timestamp": "2026-12-19T22:48:55.495578+00:00", "level": "ERROR", "logger": "incidentiq", "message": "Database connection pool exhausted", "customer_id": "customer-2"}
+{"timestamp": "2026-12-19T22:48:55.495830+00:00", "level": "ERROR", "logger": "incidentiq", "message": "Database connection pool exhausted", "customer_id": "customer-19"}
+{"timestamp": "2026-12-19T22:48:55.496212+00:00", "level": "INFO", "logger": "incidentiq", "message": "HTTP request completed", "method": "POST", "path": "/checkout", "status_code": 503, "duration_seconds": 1.0125}
+{"timestamp": "2026-12-19T22:48:55.496313+00:00", "level": "ERROR", "logger": "incidentiq", "message": "Database connection pool exhausted", "customer_id": "customer-1"}
+{"timestamp": "2026-12-19T22:48:55.496657+00:00", "level": "ERROR", "logger": "incidentiq", "message": "Database connection pool exhausted", "customer_id": "customer-8"}
+{"timestamp": "2026-12-19T22:48:55.497291+00:00", "level": "ERROR", "logger": "incidentiq", "message": "Database connection pool exhausted", "customer_id": "customer-4"}
+{"timestamp": "2026-12-19T22:48:55.498832+00:00", "level": "INFO", "logger": "incidentiq", "message": "HTTP request completed", "method": "POST", "path": "/checkout", "status_code": 503, "duration_seconds": 1.0142}
+{"timestamp": "2026-12-19T22:48:55.498988+00:00", "level": "ERROR", "logger": "incidentiq", "message": "Database connection pool exhausted", "customer_id": "customer-7"}
+{"timestamp": "2026-12-19T22:48:55.499155+00:00", "level": "ERROR", "logger": "incidentiq", "message": "Database connection pool exhausted", "customer_id": "customer-18"}
+{"timestamp": "2026-12-19T22:48:55.499267+00:00", "level": "ERROR", "logger": "incidentiq", "message": "Database connection pool exhausted", "customer_id": "customer-5"}
+{"timestamp": "2026-12-19T22:48:55.499347+00:00", "level": "ERROR", "logger": "incidentiq", "message": "Database connection pool exhausted", "customer_id": "customer-3"}
+{"timestamp": "2026-12-19T22:48:55.502361+00:00", "level": "INFO", "logger": "incidentiq", "message": "HTTP request completed", "method": "POST", "path": "/checkout", "status_code": 503, "duration_seconds": 1.0173}
+{"timestamp": "2026-12-19T22:48:55.504875+00:00", "level": "INFO", "logger": "incidentiq", "message": "HTTP request completed", "method": "POST", "path": "/checkout", "status_code": 503, "duration_seconds": 1.0188}
+{"timestamp": "2026-12-19T22:48:55.505544+00:00", "level": "INFO", "logger": "incidentiq", "message": "HTTP request completed", "method": "POST", "path": "/checkout", "status_code": 503, "duration_seconds": 1.0168}
+{"timestamp": "2026-12-19T22:48:55.506247+00:00", "level": "INFO", "logger": "incidentiq", "message": "HTTP request completed", "method": "POST", "path": "/checkout", "status_code": 503, "duration_seconds": 1.0187}
+{"timestamp": "2026-12-19T22:48:55.506876+00:00", "level": "INFO", "logger": "incidentiq", "message": "HTTP request completed", "method": "POST", "path": "/checkout", "status_code": 503, "duration_seconds": 1.0175}
+{"timestamp": "2026-12-19T22:48:55.508264+00:00", "level": "INFO", "logger": "incidentiq", "message": "HTTP request completed", "method": "POST", "path": "/checkout", "status_code": 503, "duration_seconds": 1.0181}
+{"timestamp": "2026-12-19T22:48:55.509704+00:00", "level": "INFO", "logger": "incidentiq", "message": "HTTP request completed", "method": "POST", "path": "/checkout", "status_code": 503, "duration_seconds": 1.0189}
+{"timestamp": "2026-12-19T22:48:55.511768+00:00", "level": "INFO", "logger": "incidentiq", "message": "HTTP request completed", "method": "POST", "path": "/checkout", "status_code": 503, "duration_seconds": 1.0188}
+{"timestamp": "2026-12-19T22:48:55.512916+00:00", "level": "INFO", "logger": "incidentiq", "message": "HTTP request completed", "method": "POST", "path": "/checkout", "status_code": 503, "duration_seconds": 1.0176}
+{"timestamp": "2026-12-19T22:48:55.513632+00:00", "level": "INFO", "logger": "incidentiq", "message": "HTTP request completed", "method": "POST", "path": "/checkout", "status_code": 503, "duration_seconds": 1.0191}
+{"timestamp": "2026-12-19T22:48:55.514395+00:00", "level": "INFO", "logger": "incidentiq", "message": "HTTP request completed", "method": "POST", "path": "/checkout", "status_code": 503, "duration_seconds": 1.0205}
+{"timestamp": "2026-12-19T22:48:56.496134+00:00", "level": "INFO", "logger": "incidentiq", "message": "Checkout completed", "customer_id": "customer-15", "order_id": 62, "amount": "99.99"}
+{"timestamp": "2026-12-19T22:48:56.497235+00:00", "level": "INFO", "logger": "incidentiq", "message": "HTTP request completed", "method": "POST", "path": "/checkout", "status_code": 200, "duration_seconds": 2.0203}
+{"timestamp": "2026-12-19T22:48:56.497564+00:00", "level": "INFO", "logger": "incidentiq", "message": "Checkout completed", "customer_id": "customer-12", "order_id": 63, "amount": "99.99"}
+{"timestamp": "2026-12-19T22:48:56.499820+00:00", "level": "INFO", "logger": "incidentiq", "message": "HTTP request completed", "method": "POST", "path": "/checkout", "status_code": 200, "duration_seconds": 2.0204}
+{"timestamp": "2026-12-19T22:48:56.500873+00:00", "level": "INFO", "logger": "incidentiq", "message": "Checkout completed", "customer_id": "customer-17", "order_id": 64, "amount": "99.99"}
+{"timestamp": "2026-12-19T22:48:56.501749+00:00", "level": "INFO", "logger": "incidentiq", "message": "HTTP request completed", "method": "POST", "path": "/checkout", "status_code": 200, "duration_seconds": 2.0223}
+{"timestamp": "2026-12-19T22:48:56.507142+00:00", "level": "INFO", "logger": "incidentiq", "message": "Checkout completed", "customer_id": "customer-0", "order_id": 65, "amount": "99.99"}
+{"timestamp": "2026-12-19T22:48:56.508733+00:00", "level": "INFO", "logger": "incidentiq", "message": "HTTP request completed", "method": "POST", "path": "/checkout", "status_code": 200, "duration_seconds": 2.0288}
+{"timestamp": "2026-12-19T22:48:56.514740+00:00", "level": "INFO", "logger": "incidentiq", "message": "Checkout completed", "customer_id": "customer-10", "order_id": 66, "amount": "99.99"}
+{"timestamp": "2026-12-19T22:48:56.515583+00:00", "level": "INFO", "logger": "incidentiq", "message": "HTTP request completed", "method": "POST", "path": "/checkout", "status_code": 200, "duration_seconds": 2.0353}
+{"timestamp": "2026-12-19T22:49:25.434828+00:00", "level": "ERROR", "logger": "incidentiq", "message": "Database connection pool exhausted", "customer_id": "customer-10"}
+{"timestamp": "2026-12-19T22:49:25.435165+00:00", "level": "ERROR", "logger": "incidentiq", "message": "Database connection pool exhausted", "customer_id": "customer-3"}
+{"timestamp": "2026-12-19T22:49:25.435335+00:00", "level": "ERROR", "logger": "incidentiq", "message": "Database connection pool exhausted", "customer_id": "customer-5"}
+{"timestamp": "2026-12-19T22:49:25.435985+00:00", "level": "ERROR", "logger": "incidentiq", "message": "Database connection pool exhausted", "customer_id": "customer-7"}
+{"timestamp": "2026-12-19T22:49:25.436124+00:00", "level": "ERROR", "logger": "incidentiq", "message": "Database connection pool exhausted", "customer_id": "customer-8"}
+{"timestamp": "2026-12-19T22:49:25.436310+00:00", "level": "ERROR", "logger": "incidentiq", "message": "Database connection pool exhausted", "customer_id": "customer-4"}
+{"timestamp": "2026-12-19T22:49:25.436224+00:00", "level": "ERROR", "logger": "incidentiq", "message": "Database connection pool exhausted", "customer_id": "customer-9"}
+{"timestamp": "2026-12-19T22:49:25.436845+00:00", "level": "INFO", "logger": "incidentiq", "message": "HTTP request completed", "method": "POST", "path": "/checkout", "status_code": 503, "duration_seconds": 1.0072}
+{"timestamp": "2026-12-19T22:49:25.445767+00:00", "level": "INFO", "logger": "incidentiq", "message": "HTTP request completed", "method": "POST", "path": "/checkout", "status_code": 503, "duration_seconds": 1.0145}
+{"timestamp": "2026-12-19T22:49:25.447739+00:00", "level": "INFO", "logger": "incidentiq", "message": "HTTP request completed", "method": "POST", "path": "/checkout", "status_code": 503, "duration_seconds": 1.0157}
+{"timestamp": "2026-12-19T22:49:25.448909+00:00", "level": "INFO", "logger": "incidentiq", "message": "HTTP request completed", "method": "POST", "path": "/checkout", "status_code": 503, "duration_seconds": 1.0168}
+{"timestamp": "2026-12-19T22:49:25.450704+00:00", "level": "INFO", "logger": "incidentiq", "message": "HTTP request completed", "method": "POST", "path": "/checkout", "status_code": 503, "duration_seconds": 1.0185}
+{"timestamp": "2026-12-19T22:49:25.452220+00:00", "level": "INFO", "logger": "incidentiq", "message": "HTTP request completed", "method": "POST", "path": "/checkout", "status_code": 503, "duration_seconds": 1.0189}
+{"timestamp": "2026-12-19T22:49:25.453751+00:00", "level": "INFO", "logger": "incidentiq", "message": "HTTP request completed", "method": "POST", "path": "/checkout", "status_code": 503, "duration_seconds": 1.0209}
+{"timestamp": "2026-12-19T22:49:26.434404+00:00", "level": "INFO", "logger": "incidentiq", "message": "Checkout completed", "customer_id": "customer-11", "order_id": 67, "amount": "99.99"}
+{"timestamp": "2026-12-19T22:49:26.436445+00:00", "level": "INFO", "logger": "incidentiq", "message": "HTTP request completed", "method": "POST", "path": "/checkout", "status_code": 200, "duration_seconds": 2.0089}
+{"timestamp": "2026-12-19T22:49:26.436530+00:00", "level": "INFO", "logger": "incidentiq", "message": "Checkout completed", "customer_id": "customer-0", "order_id": 69, "amount": "99.99"}
+{"timestamp": "2026-12-19T22:49:26.435938+00:00", "level": "INFO", "logger": "incidentiq", "message": "Checkout completed", "customer_id": "customer-2", "order_id": 68, "amount": "99.99"}
+{"timestamp": "2026-12-19T22:49:26.436849+00:00", "level": "INFO", "logger": "incidentiq", "message": "Checkout completed", "customer_id": "customer-1", "order_id": 71, "amount": "99.99"}
+{"timestamp": "2026-12-19T22:49:26.436985+00:00", "level": "INFO", "logger": "incidentiq", "message": "Checkout completed", "customer_id": "customer-6", "order_id": 70, "amount": "99.99"}
+{"timestamp": "2026-12-19T22:49:26.439442+00:00", "level": "INFO", "logger": "incidentiq", "message": "HTTP request completed", "method": "POST", "path": "/checkout", "status_code": 200, "duration_seconds": 2.0112}
+{"timestamp": "2026-12-19T22:49:26.443197+00:00", "level": "INFO", "logger": "incidentiq", "message": "HTTP request completed", "method": "POST", "path": "/checkout", "status_code": 200, "duration_seconds": 2.0151}
+{"timestamp": "2026-12-19T22:49:26.444074+00:00", "level": "INFO", "logger": "incidentiq", "message": "HTTP request completed", "method": "POST", "path": "/checkout", "status_code": 200, "duration_seconds": 2.0151}
+{"timestamp": "2026-12-19T22:49:26.444792+00:00", "level": "INFO", "logger": "incidentiq", "message": "HTTP request completed", "method": "POST", "path": "/checkout", "status_code": 200, "duration_seconds": 2.0163}
