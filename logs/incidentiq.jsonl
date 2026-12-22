@@ -1,6 +1,9 @@
 {"timestamp": "2026-12-19T14:31:18.877105+00:00", "level": "INFO", "logger": "incidentiq", "message": "HTTP request completed", "method": "GET", "path": "/health", "status_code": 200, "duration_seconds": 0.0202}
 {"timestamp": "2026-12-19T14:31:18.910412+00:00", "level": "INFO", "logger": "incidentiq", "message": "HTTP request completed", "method": "GET", "path": "/favicon.ico", "status_code": 404, "duration_seconds": 0.0004}
+<<<<<<< HEAD
 
+=======
+>>>>>>> 215cad084942f72c4eb26c5a7d63616ba8c1e924
 {"timestamp": "2026-12-19T14:31:43.284096+00:00", "level": "INFO", "logger": "incidentiq", "message": "Checkout completed", "customer_id": "customer-101", "order_id": 61, "amount": "99.99"}
 {"timestamp": "2026-12-19T14:31:43.285895+00:00", "level": "INFO", "logger": "incidentiq", "message": "HTTP request completed", "method": "POST", "path": "/checkout", "status_code": 200, "duration_seconds": 0.0486}
 {"timestamp": "2026-12-19T22:48:55.489201+00:00", "level": "ERROR", "logger": "incidentiq", "message": "Database connection pool exhausted", "customer_id": "customer-11"}
