@@ -40,6 +40,33 @@ def initialize_database():
                 created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
             )
         """)
+
+        conn.commit()
+        
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS incidents (
+                incident_id UUID PRIMARY KEY,
+                service VARCHAR(100) NOT NULL,
+                description TEXT NOT NULL,
+                start_time TIMESTAMPTZ NOT NULL,
+                end_time TIMESTAMPTZ NOT NULL,
+                symptoms JSONB NOT NULL DEFAULT '[]'::jsonb,
+                status VARCHAR(30) NOT NULL DEFAULT 'OPEN',
+                created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+                updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+
+                CONSTRAINT valid_incident_window
+                    CHECK (end_time > start_time),
+
+                CONSTRAINT valid_incident_status
+                    CHECK (status IN (
+                        'OPEN',
+                        'INVESTIGATING',
+                        'RESOLVED'
+                    ))
+            )
+        """)
+        
         conn.commit()
 
 

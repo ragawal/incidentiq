@@ -12,6 +12,7 @@ from psycopg_pool import PoolTimeout
 from contextvars import ContextVar
 
 from api.database import pool, database_lifespan
+from api.incident_routes import router as incident_router
 from api.api_logging import configure_logging
 
 from prometheus_client import (
@@ -86,7 +87,7 @@ app = FastAPI(
     version="0.1.0",
     lifespan=database_lifespan
 )
-
+app.include_router(incident_router)
 
 class CheckoutRequest(BaseModel):
     customer_id: str = Field(min_length=1, max_length=100)
