@@ -157,6 +157,7 @@ async def prometheus_middleware(request: Request, call_next):
         logger.info(
             "HTTP request completed",
             extra={
+                "request_id": request_id,
                 "method": method,
                 "path": request.url.path,
                 "status_code": status_code,
@@ -277,6 +278,7 @@ def checkout(
         logger.error(
             "Database connection pool exhausted",
             extra={
+            "request_id": request_id_context.get(),
             "customer_id": order.customer_id,
                 },
         )

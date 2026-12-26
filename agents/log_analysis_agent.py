@@ -1,7 +1,7 @@
 
 import json
 import re
-from collections import defaultdict
+from collections import defaultdict,Counter
 from datetime import datetime, timezone
 from uuid import uuid4
 
@@ -60,6 +60,21 @@ class LogAnalysisAgent:
             tz=timezone.utc,
         )
 
+    @staticmethod
+    def _extract_status_code(log):
+        """Extract a valid HTTP status code."""
+        value = log.get("status_code", log.get("status"))
+
+        try:
+            value = int(value)
+        except (TypeError, ValueError):
+            return None
+
+        if 100 <= value <= 599:
+            return value
+
+        return None
+
     def _flatten_streams(self, data):
         events = []
 
@@ -108,12 +123,7 @@ class LogAnalysisAgent:
             )
 
         # HTTP server errors.
-        status_code = log.get("status_code", log.get("status"))
-
-        try:
-            status_code = int(status_code)
-        except (TypeError, ValueError):
-            status_code = None
+        status_code = LogAnalysisAgent._extract_status_code(log)
 
         if status_code is not None and 500 <= status_code <= 599:
             classifications.append(("http_server_error", "warning"))
@@ -175,6 +185,7 @@ class LogAnalysisAgent:
 
             log = event["log"]
             request_id = log.get("request_id")
+            status_code = self._extract_status_code(log)
 
             for category, severity in classifications:
                 normalized_message = self._normalize_message(message)
@@ -182,6 +193,7 @@ class LogAnalysisAgent:
                 groups[(category, normalized_message)].append({
                     "timestamp": event["timestamp"],
                     "request_id": request_id,
+                    "status_code": status_code,
                     "message": message,
                     "severity": severity,
                 })
@@ -200,6 +212,12 @@ class LogAnalysisAgent:
                 for item in occurrences
                 if item["request_id"]
             })
+
+            status_codes = Counter(
+                str(item["status_code"])
+                for item in occurrences
+                if item["status_code"] is not None
+            )
 
             latest_timestamp = max(
                 item["timestamp"] for item in occurrences
@@ -221,6 +239,7 @@ class LogAnalysisAgent:
                         "occurrences": count,
                         "sample_message": occurrences[0]["message"],
                         "request_ids": request_ids,
+                        "status_codes": dict(status_codes),
                     },
                     query=self.LOGQL,
                     severity=severity,
